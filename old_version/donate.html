@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<link href="style.css" rel="stylesheet" type="text/css" />
+<script language="javascript">
+function checkForm(theForm)
+{
+var why = "";
+ alert(theForm.a3.value);
+   why += validatecurrency(theForm.a3.value);
+
+   why += validateInteger(theForm.srt.value);
+   if (why != "") {
+       alert(why);
+       return false;
+    }
+return true;
+}
+function checkForm1(theForm)
+{
+   validatecurrency(theForm.a3.value);
+}
+
+function validateInteger( strValue ) {
+  var objRegExp  = /(^-?\d\d*$)/;
+  var error="";
+  //check for integer characters
+  if(!objRegExp.test(strValue)){
+  error="Please enter valid number for months";
+  }
+  return error;
+}
+
+function validatecurrency(valueCur)
+{
+var error="";
+    if (!valueCur.match(/\d{1,}.\d{2}$/))    {
+        error="Please enter the amount in correct format";
+    }
+        return error;
+    }
+</script>
+<title>HAPsI</title>
+</head>
+
+<body>
+<div id="container">
+	<div id="header">
+		<div id="logo_w1">HAPsI</div>
+		<div id="logo_w2">Helping Alleviate Poverty in south India</div>
+		<div id="header_text">
+			<p>Make a donation today and help children</p>
+			<a href="donate.html">Make a donation now !</a>
+		</div>
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="aboutus.html">AIMS</a></li>
+			<li><a href="donate.html">Make a donation</a></li>
+			<li><a href="pictures.html">Pictures</a></li>
+			<li><a href="news.html">Newsletter</a></li>
+            <li><a href="education.html">Education</a></li>
+			<li><a href="contactus.html">Contact us</a></li>
+		</ul>
+	</div>
+	<div id="content">
+		<div id="normal">
+<h1>Thank you for donating to HAPsI online</h1>
+         <h3>Online Donation</h3>
+		<p>You can donate through Paypal Giving Fund using this link: <a href="https://www.paypal.com/gb/fundraiser/charity/3195113" title="Paypal Giving Fund for hapsi"> Paypal Giving Fund</a></p>
+         
+		</div>
+				<div id="footerline"></div>
+	</div>
+
+	<div id="footer">Copyright &copy; 2022 HAPsI. Charity No: 1122876. All rights reserved.</div>
+</div>
+</body>
+</html>
