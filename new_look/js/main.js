@@ -70,6 +70,23 @@
         if (event.matches && overlay.classList.contains('is-open')) closeMenu(false)
       })
     }
+    const paypalButton = document.getElementById('donate-paypal')
+    if (paypalButton) {
+      document.addEventListener('click', function (event) {
+        if (location.hash !== '#donate-paypal' || event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        if (!event.target.closest('a[href="#donate-paypal"], a[href="donate.html#donate-paypal"]')) return
+
+        event.preventDefault()
+        paypalButton.focus({ preventScroll: true })
+        paypalButton.scrollIntoView({ block: 'start' })
+
+        // Apply the reset before restoring the CSS pulse for the unchanged fragment.
+        paypalButton.style.animation = 'none'
+        void paypalButton.offsetWidth
+        paypalButton.style.removeProperty('animation')
+      })
+    }
     const backToTop = document.querySelector('.back-to-top')
     if (backToTop) {
       function toggle() { backToTop.classList.toggle('is-visible', window.scrollY > 300) }
