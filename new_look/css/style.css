@@ -747,7 +747,7 @@ button {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
-  padding-bottom: var(--space-2);
+  padding-block: var(--space-1) var(--space-2);
 }
 
 .hscroll::-webkit-scrollbar {
@@ -768,6 +768,10 @@ button {
   flex: 0 0 75%;
   max-width: 280px;
   scroll-snap-align: start;
+}
+
+.hscroll > .card:focus-visible {
+  outline-offset: -4px;
 }
 
 /* ---- Photo Grid ---- */
@@ -1489,15 +1493,9 @@ button {
     gap: var(--space-4);
   }
 
-  .hscroll {
-    flex-wrap: wrap;
-    overflow: visible;
-    justify-content: center;
-  }
-
   .hscroll > .card {
-    flex: 0 0 30%;
-    max-width: 320px;
+    flex: 1 0 15rem;
+    max-width: none;
   }
 
   .section {
